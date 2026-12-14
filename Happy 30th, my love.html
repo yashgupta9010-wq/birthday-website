@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy 30th, my love</title>
+<meta name="claude:search" content="A cute pink and lavender birthday page for a 30th birthday, with floating hearts, love notes and a playful yes or no question where the No button runs away. Confetti celebration when you click Yes. Like a digital birthday card or love letter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffe3f0;--bg2:#e6dcff;--ink:#4a2a5c;--soft:#7d5a8f;--pink:#ff7eb6;--lav:#b79cff;
+  --card:rgba(255,255,255,.72);--shadow:rgba(183,156,255,.35);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg1:#3a1d4a;--bg2:#241a4d;--ink:#ffeaf5;--soft:#d9c3f0;--pink:#ff8fc0;--lav:#a58bff;
+  --card:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{--bg1:#3a1d4a;--bg2:#241a4d;--ink:#ffeaf5;--soft:#d9c3f0;--pink:#ff8fc0;--lav:#a58bff;--card:rgba(255,255,255,.09);--shadow:rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden;line-height:1.6}
+h1,h2{font-family:'Fraunces',Georgia,serif;margin:0;line-height:1.1}
+section{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:64px 22px;text-align:center}
+#floaters{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fl{position:absolute;bottom:-60px;animation:rise linear forwards;opacity:.85}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:320px;height:320px;background:var(--pink);top:-80px;left:-80px}
+.b2{width:360px;height:360px;background:var(--lav);bottom:-100px;right:-100px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,50px) scale(1.15)}}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.small{font-size:1.15rem;color:var(--soft);margin:0 0 6px}
+.big{font-size:clamp(7rem,32vw,13rem);font-weight:600;color:var(--pink);text-shadow:6px 6px 0 var(--lav);
+  animation:bob 3s ease-in-out infinite;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+.hero h1{font-size:clamp(2rem,8vw,3.4rem);font-style:italic}
+.hint{margin-top:18px;color:var(--soft);font-size:.95rem}
+.arrow{margin-top:26px;font-size:1.8rem;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(10px)}}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:28px}
+.notes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.note{background:var(--card);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.6);border-radius:26px;padding:22px 18px;
+  box-shadow:0 10px 30px var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;font-size:1.05rem}
+.note:nth-child(odd){transform:rotate(-1.5deg)}.note:nth-child(even){transform:rotate(1.5deg)}
+.note:hover,.note.pop{transform:rotate(0) scale(1.05)}
+.note b{display:block;font-size:2rem;margin-bottom:6px}
+.game{background:var(--card);backdrop-filter:blur(8px);border-radius:34px;padding:40px 22px 48px;box-shadow:0 14px 40px var(--shadow);min-height:330px}
+.q{font-size:clamp(1.9rem,7vw,2.8rem);margin-bottom:10px}
+.btns{margin-top:34px;display:flex;gap:18px;justify-content:center;align-items:center;min-height:90px;flex-wrap:wrap}
+button{font:700 1.2rem 'Nunito',sans-serif;border:0;border-radius:999px;padding:14px 34px;cursor:pointer;color:#fff;transition:transform .15s}
+#yes{background:linear-gradient(135deg,var(--pink),#ff5fa2);box-shadow:0 8px 20px rgba(255,95,162,.4);transform-origin:center}
+#yes:hover{transform:scale(1.08)}
+#no{background:linear-gradient(135deg,var(--lav),#8f74e8);box-shadow:0 8px 20px rgba(143,116,232,.4);z-index:50;transition:left .45s cubic-bezier(.2,.9,.3,1),top .45s cubic-bezier(.2,.9,.3,1),transform .15s}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.reveal{display:none}
+.reveal.on{display:block;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.reveal p{font-size:1.15rem;max-width:520px;margin:14px auto}
+.heart{font-size:4rem;animation:beat 1s infinite}
+@keyframes beat{30%{transform:scale(1.25)}60%{transform:scale(1)}}
+footer{position:relative;z-index:2;text-align:center;padding:10px 20px 50px;color:var(--soft)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+body.locked{overflow:hidden}
+#quiz{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:opacity .9s,visibility .9s}
+#quiz.done{opacity:0;visibility:hidden}
+.qcard{background:var(--card);backdrop-filter:blur(8px);border-radius:32px;padding:34px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 14px 40px var(--shadow);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.qcard h2{font-size:1.7rem;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opts button{background:linear-gradient(135deg,#ff6fae,#8f74e8);padding:13px 20px;font-size:1.05rem}
+.opts button:disabled{opacity:.55;cursor:default}
+.reply{min-height:1.7em;margin-top:14px;color:var(--soft);font-weight:700}
+.back{background:none;color:var(--soft);box-shadow:none;margin-top:6px;padding:8px 18px;font-size:1rem;text-decoration:underline}
+.back:disabled{opacity:.4;cursor:default}
+.dots{margin-top:10px;letter-spacing:8px;color:var(--pink);font-size:1.3rem}
+#cloud{position:fixed;z-index:60;pointer-events:none;background:#fff;color:#6b4a86;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 6px 16px var(--shadow);opacity:0;transition:opacity .3s}
+#cloud::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.big,.arrow,.blob,.heart{animation:none}.fl{display:none}}
+</style>
+</head>
+<body class="locked">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div id="quiz"><div class="qcard" id="qbox"></div></div>
+<div id="cloud">No is not an option ☁️</div>
+<div id="floaters"></div>
+<canvas id="confetti"></canvas>
+
+<section class="hero">
+  <p class="small">Today is all about you</p>
+  <div class="big" id="num" role="button" aria-label="Tap for hearts">30</div>
+  <h1>Happy birthday, my love</h1>
+  <p class="hint">Tap the big 30 for a little magic ✨</p>
+  <div class="arrow">⌄</div>
+</section>
+
+<section>
+  <h2>A few things I love about you</h2>
+  <div class="notes" id="notes"></div>
+</section>
+
+<section>
+  <div class="game" id="game">
+    <div id="ask">
+      <h2 class="q">Do you love me?</h2>
+      <p style="color:var(--soft)">Take your time. Choose wisely 😌</p>
+      <div class="btns" id="btns">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No</button>
+      </div>
+    </div>
+    <div class="reveal" id="win">
+      <div class="heart">💖</div>
+      <h2>I knew it!</h2>
+      <p>I love you too, endlessly. Thank you for every laugh, every hug, and every ordinary day that you make feel special.</p>
+      <p>Thirty looks incredible on you. Here’s to every adventure we have left. 🥂</p>
+      <p style="font-family:Fraunces,serif;font-style:italic;font-size:1.5rem;color:var(--pink)">Forever yours ♡</p>
+    </div>
+  </div>
+</section>
+
+<footer>Made with love, just for you 🎂</footer>
+
+<script>
+(function(){
+  var EMOJI=['💗','💖','💜','🌸','✨','🎈','🦋','💕','⭐'];
+  var fl=document.getElementById('floaters');
+  function spawn(x,y){
+    var e=document.createElement('span');e.className='fl';e.textContent=EMOJI[Math.random()*EMOJI.length|0];
+    e.style.left=(x==null?Math.random()*100+'vw':x+'px');
+    if(y!=null){e.style.bottom='auto';e.style.top=y+'px';}
+    e.style.fontSize=(16+Math.random()*26)+'px';
+    var d=(y!=null?4:8+Math.random()*8);e.style.animationDuration=d+'s';
+    fl.appendChild(e);setTimeout(function(){e.remove()},d*1000);
+  }
+  setInterval(function(){if(fl.children.length<22)spawn()},700);
+  for(var i=0;i<8;i++)setTimeout(spawn,i*250);
+  document.getElementById('num').addEventListener('click',function(e){
+    for(var i=0;i<10;i++)spawn(e.clientX+(Math.random()*120-60),e.clientY+(Math.random()*40));
+  });
+
+  var notes=[
+    ['😊','Your smile','It can fix my worst day in a second.'],
+    ['🤗','Your hugs','The safest, warmest place I know.'],
+    ['😂','Your laugh','My favourite sound in the whole world.'],
+    ['💪','Your strength','You amaze me more every year.'],
+    ['🌷','Your kindness','You make everyone around you feel loved.'],
+    ['🏡','Being with you','Anywhere with you feels like home.']
+  ];
+  var nEl=document.getElementById('notes');
+  notes.forEach(function(n){
+    var d=document.createElement('div');d.className='note';
+    d.innerHTML='<b>'+n[0]+'</b><strong>'+n[1]+'</strong><br>'+n[2];
+    d.addEventListener('click',function(e){d.classList.toggle('pop');spawn(e.clientX,e.clientY)});
+    nEl.appendChild(d);
+  });
+
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),tries=0,scale=1;
+  var lines=['No','Are you sure?','Really? 🥺','Nope, try again','Too slow!','Just say yes 💕','You can’t catch me!','Pretty please?','Okay, stop 😤','Yes is right there!'];
+  var lastCount=0,spacer=null,cloud=document.getElementById('cloud');
+  function flee(x,y){
+    if(!spacer){
+      var r0=no.getBoundingClientRect();
+      spacer=document.createElement('span');spacer.style.cssText='display:inline-block;width:'+r0.width+'px;height:'+r0.height+'px';
+      no.parentNode.insertBefore(spacer,no);
+      document.body.appendChild(no);
+      no.style.position='fixed';no.style.transition='none';no.style.left=r0.left+'px';no.style.top=r0.top+'px';
+      void no.offsetWidth;no.style.transition='';
+    }
+    var r=no.getBoundingClientRect(),w=r.width,h=r.height,cx=r.left+w/2,cy=r.top+h/2;
+    var dx=cx-x,dy=cy-y,l=Math.hypot(dx,dy)||1,m=12,vw=innerWidth,vh=innerHeight;
+    var nx=Math.min(Math.max(cx+dx/l*180-w/2,m),vw-w-m);
+    var ny=Math.min(Math.max(cy+dy/l*180-h/2,m+48),vh-h-m);
+    if(Math.hypot(nx+w/2-x,ny+h/2-y)<150){
+      for(var i=0;i<14;i++){
+        nx=m+Math.random()*(vw-w-2*m);ny=m+48+Math.random()*(vh-h-2*m-48);
+        if(Math.hypot(nx+w/2-x,ny+h/2-y)>260)break;
+      }
+    }
+    no.style.left=nx+'px';no.style.top=ny+'px';
+    var t=Date.now();
+    if(t-lastCount>600){lastCount=t;tries++;no.textContent=lines[tries%lines.length];scale=Math.min(scale+.12,2.4);yes.style.transform='scale('+scale+')';}
+  }
+  function near(e){
+    if(no.style.display==='none')return;
+    var r=no.getBoundingClientRect();
+    if(Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)<r.width/2+75)flee(e.clientX,e.clientY);
+  }
+  document.addEventListener('pointermove',near);
+  document.addEventListener('pointerdown',near);
+  no.addEventListener('click',function(e){e.preventDefault();flee(e.clientX||innerWidth/2,e.clientY||0);});
+  (function loop(){
+    var r=no.getBoundingClientRect();
+    var ok=!document.body.classList.contains('locked')&&no.style.display!=='none'&&r.width>0&&r.bottom>0&&r.top<innerHeight;
+    cloud.style.opacity=ok?1:0;
+    if(ok){
+      var L=r.left+r.width/2-cloud.offsetWidth/2;
+      cloud.style.left=Math.max(6,Math.min(L,innerWidth-cloud.offsetWidth-6))+'px';
+      cloud.style.top=(r.top-cloud.offsetHeight-14)+'px';
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  var QS=[
+    ['How do you think your day will go?',[['Absolutely magical ✨','That’s exactly the plan.'],['Full of surprises 🎁','Oh, you have no idea.'],['Chaos, but the fun kind 🎉','My favourite kind too.'],['Cozy and loved 🧸','Guaranteed.']]],
+    ['What is your birthday mood?',[['Pink and sparkly 💖','Perfect. Noted.'],['Lavender and dreamy 💜','Dreamy it is.'],['Cake. Just cake. 🍰','A woman of taste.']]],
+    ['Are you ready for your surprises?',[['Born ready 😎','Confident. I like it.'],['A little nervous 🙈','Don’t worry, you’ll love it.'],['Bring them on 🎁','Thirty of them, coming up.']]]
+  ];
+  var qi=0,qb=document.getElementById('qbox');
+  function showQ(){
+    if(qi>=QS.length){
+      document.getElementById('quiz').classList.add('done');
+      document.body.classList.remove('locked');
+      for(var i=0;i<14;i++)setTimeout(spawn,i*90);
+      return;
+    }
+    var q=QS[qi];
+    qb.innerHTML='<p class="small"></p><h2></h2><div class="opts"></div><div class="reply"></div><div class="dots"></div>';
+    qb.querySelector('.small').textContent='Question '+(qi+1)+' of '+QS.length+' 💌';
+    qb.querySelector('h2').textContent=q[0];
+    qb.querySelector('.dots').textContent=QS.map(function(_,i){return i<=qi?'♥':'♡'}).join('');
+    var o=qb.querySelector('.opts');
+    q[1].forEach(function(a){
+      var b=document.createElement('button');b.textContent=a[0];
+      b.addEventListener('click',function(){
+        qb.querySelectorAll('button').forEach(function(x){x.disabled=true});
+        qb.querySelector('.reply').textContent=a[1];
+        qi++;setTimeout(showQ,1300);
+      });
+      o.appendChild(b);
+    });
+    if(qi>0){
+      var bk=document.createElement('button');bk.className='back';bk.textContent='‹ Back to previous question';
+      bk.addEventListener('click',function(){qi--;showQ();});
+      qb.appendChild(bk);
+    }
+  }
+  showQ();
+
+  var cv=document.getElementById('confetti'),cx=cv.getContext('2d'),parts=[],run=false;
+  function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+  function burst(){
+    var cols=['#ff7eb6','#b79cff','#ffd1e8','#d9c3ff','#fff','#ff5fa2'];
+    for(var i=0;i<180;i++)parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:Math.random()*-16-3,
+      s:5+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:Math.random()*.3-.15,l:240+Math.random()*80});
+    if(!run){run=true;tick()}
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.l>0&&p.y<cv.height+20});
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.99;p.r+=p.vr;p.l--;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()});
+    if(parts.length)requestAnimationFrame(tick);else run=false;
+  }
+  yes.addEventListener('click',function(){
+    no.style.display='none';
+    document.getElementById('ask').style.display='none';
+    document.getElementById('win').classList.add('on');
+    burst();setTimeout(burst,600);setTimeout(burst,1300);
+    for(var i=0;i<16;i++)setTimeout(spawn,i*80);
+  });
+})();
+</script>
+</body>
+</html>
